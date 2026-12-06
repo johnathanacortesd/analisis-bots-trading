@@ -48,10 +48,10 @@ No recomiendes invertir dinero real ni prometas ganancias."""
     cliente = anthropic.Anthropic(api_key=config.ANTHROPIC_API_KEY)
     msg = cliente.messages.create(
         model=config.MODELO_CLAUDE,
-        max_tokens=700,
+        max_tokens=2000,
         messages=[{"role": "user", "content": prompt}],
     )
-    texto = msg.content[0].text
+        texto = "".join(b.text for b in msg.content if b.type == "text")
     os.makedirs(config.CARPETA_REPORTES, exist_ok=True)
     ruta = os.path.join(config.CARPETA_REPORTES, f"{fecha}.md")
     with open(ruta, "w", encoding="utf-8") as f:
