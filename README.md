@@ -16,7 +16,7 @@ Una estrategia que parecía rentable en 2 años perdía en 5 de 6 años que no h
 | Etapa | Detalle |
 |---|---|
 | **Consumo de APIs REST** | Alpaca (datos de mercado y órdenes en cuenta de práctica), Yahoo Finance (`GET` directo con `requests` y lectura de JSON) y Anthropic (reportes automáticos con IA). Manejo de claves con variables de entorno, errores por código de estado y paginación. |
-| **Datos** | Más de 2 millones de velas de 1 minuto de EUR/USD (HistData, 2018-2023) limpiadas y convertidas a 5 min, 15 min y 1 hora. Velas de 15 minutos y diarias de SPY (5 años). |
+| **Datos** | 2'182.477 de velas de 1 minuto de EUR/USD (HistData, 2018-2023) limpiadas y convertidas a 5 min, 15 min y 1 hora. Velas de 15 minutos y diarias de SPY (5 años). |
 | **Backtesting** | Simulación sin mirar el futuro (se decide al cierre de una vela y se opera en la siguiente), con costos de transacción y monto fijo por operación. |
 | **Validación** | Reglas fijadas **antes** de ver resultados, comparación contra "comprar y mantener", prueba con costos más altos y **validación fuera de la muestra** en años no usados para diseñar. |
 | **Estadística** | Tasa de acierto con intervalo de confianza de Wilson al 95 %, comparación contra el azar y prueba de consistencia en dos mitades del periodo. |
